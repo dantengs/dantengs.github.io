@@ -163,6 +163,16 @@ html[data-lang="zh"] .pubgroup > h3 { letter-spacing: .2em; }
 .venue a { font-family: var(--f-mono); font-size: .8rem; }
 .note { font-size: .85rem; color: var(--muted); }
 
+.talk-player { min-width: 0; }
+.talk-player summary { cursor: pointer; color: var(--ink); }
+.talk-player summary:hover { color: var(--accent); }
+.talk-player[open] summary { margin-bottom: 12px; }
+.talk-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--rule); border-radius: 6px; background: #1a1d23; }
+.talk-help { margin: 0 0 8px; font: .82rem/1.5 var(--f-body); color: var(--muted); }
+.venue .talk-language { font: inherit; font-family: var(--f-mono); font-size: .8rem; color: var(--accent); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.venue .talk-language:hover { text-decoration-thickness: 2px; }
+
+
 .guestbook-link {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 9px 16px; border: 1px solid var(--rule); border-radius: 6px;
@@ -404,16 +414,20 @@ html[data-lang="zh"] .name { letter-spacing: .08em; }
 
     <section id="talks">
       <h2><span class="en">Talks &amp; posters</span><span class="zh">学术报告与海报</span></h2>
-      <p class="note"><span class="en">Click a title to open the slides or poster.</span><span class="zh">点击题目即可打开幻灯片或海报。</span></p>
+      <p class="note"><span class="en">Open a title to view the slides or poster.</span><span class="zh">打开题目即可查看幻灯片或海报。</span></p>
       <div class="pubgroup">
         <h3><span class="en">Talks</span><span class="zh">报告</span></h3>
       <ol class="pubs">
         <li class="pub">
           <div class="year">2026</div>
           <div>
-            <div class="ptitle"><a href="https://dantengs.github.io/dqcp-so5-talk/" target="_blank" rel="noopener"><span class="en">Decoding SO(5) Deconfined Multicriticality: Conformal Bootstrap and Fuzzy-Sphere Spectroscopy</span><span class="zh">解码 SO(5) Deconfined Multicriticality：Conformal Bootstrap 与 Fuzzy-Sphere Spectroscopy</span></a></div>
+            <details class="talk-player" id="so5-talk">
+              <summary class="ptitle"><span class="en">Decoding SO(5) Deconfined Multicriticality: Conformal Bootstrap and Fuzzy-Sphere Spectroscopy</span><span class="zh">解码 SO(5) Deconfined Multicriticality：Conformal Bootstrap 与 Fuzzy-Sphere Spectroscopy</span></summary>
+              <p class="talk-help"><span class="en">Click inside the slides to use ← / →, L for language, F for fullscreen, or P for presenter view. On a phone, use fullscreen for easier reading.</span><span class="zh">点击幻灯片后，可用 ← / → 翻页、L 切换语言、F 全屏、P 打开演讲者视图。手机上建议全屏阅读。</span></p>
+              <iframe class="talk-frame" id="so5-frame" title="SO(5) talk slides / SO(5) 报告幻灯片" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+            </details>
             <div class="authors"><a href="https://yuanxin2015.github.io/bootstrap-simis/" target="_blank" rel="noopener">Bootstrap Workshop 2026</a> · <span class="en">Shanghai Institute for Mathematics and Interdisciplinary Sciences (SIMIS) · 22–24 November 2026</span><span class="zh">上海数学与交叉学科研究院（SIMIS） · 2026 年 11 月 22–24 日</span></div>
-            <div class="venue"><span class="tag journal"><span class="en">Slides</span><span class="zh">幻灯片</span></span><a href="https://dantengs.github.io/dqcp-so5-talk/" target="_blank" rel="noopener">中文</a><a href="https://dantengs.github.io/dqcp-so5-talk/?lang=en" target="_blank" rel="noopener">English</a><a href="https://arxiv.org/abs/2611.20214" target="_blank" rel="noopener">arXiv:2611.20214</a><a href="https://arxiv.org/abs/2606.09985" target="_blank" rel="noopener">arXiv:2606.09985</a></div>
+            <div class="venue"><span class="tag journal"><span class="en">Slides</span><span class="zh">幻灯片</span></span><button class="talk-language" type="button" data-talk-lang="zh">中文</button><button class="talk-language" type="button" data-talk-lang="en">English</button><a href="https://arxiv.org/abs/2611.20214" target="_blank" rel="noopener">arXiv:2611.20214</a><a href="https://arxiv.org/abs/2606.09985" target="_blank" rel="noopener">arXiv:2606.09985</a></div>
           </div>
         </li>
         <li class="pub">
@@ -583,5 +597,26 @@ html[data-lang="zh"] .name { letter-spacing: .08em; }
 </script>
 
 <script type="module" src="assets/particle-card.js?v=hd2"></script>
+<script>
+(function () {
+  var player = document.getElementById('so5-talk');
+  var frame = document.getElementById('so5-frame');
+  function loadSlides(lang) {
+    frame.src = 'talks/dqcp-so5/?lang=' + lang;
+  }
+  player.addEventListener('toggle', function () {
+    if (player.open && !frame.hasAttribute('src')) {
+      loadSlides(document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en');
+    }
+  });
+  document.querySelectorAll('[data-talk-lang]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      loadSlides(button.dataset.talkLang);
+      player.open = true;
+      player.scrollIntoView({ block: 'nearest' });
+    });
+  });
+})();
+</script>
 </body>
 </html>
