@@ -177,6 +177,10 @@ html[data-lang="zh"] .pubgroup > h3 { letter-spacing: .2em; }
   border-bottom: 1px solid var(--rule); font-size: .95rem; font-weight: 500;
 }
 .thesis-links a { font-size: .88rem; font-weight: 400; }
+#thesis-2025 .thesis-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; border: 0; }
+@media (max-width: 500px) {
+  #thesis-2025 .thesis-links { flex-direction: column; align-items: flex-start; }
+}
 @media (max-width: 1030px) {
   .nav { gap: 12px; }
   .nav a { font-size: .85rem; }
@@ -466,22 +470,13 @@ html[data-lang="zh"] .name { letter-spacing: .08em; }
       <h2 id="thesis-heading"><span class="en">Theses</span><span class="zh">毕业论文</span></h2>
       <div class="thesis-entry" id="thesis-2025">
         <h3 class="thesis-degree"><time datetime="2025">2025</time><span class="en">Master's thesis · Wuhan&nbsp;University</span><span class="zh">硕士毕业论文 · 武汉大学</span></h3>
-        <div class="ptitle"><a href="thesis/"><span class="en">Semileptonic Decays of Charmed Mesons and Radiative Decays of the η and η′ Mesons</span><span class="zh">粲介子半轻衰变与 η/η′ 介子辐射衰变研究</span> <span aria-hidden="true">→</span></a></div>
-        <p class="authors"><span class="en">April 2025 · Revised December 2026. Both revised editions include the errata.</span><span class="zh">2025 年 4 月原稿，2026 年 12 月修订。中英文修订版均在卷末附勘误表。</span></p>
         <div class="thesis-links">
-          <div><span class="en">Revised thesis</span><span class="zh">修订版</span>
-            <a href="thesis/thesis-revised-zh.pdf" hreflang="zh" type="application/pdf"><span class="en"><span class="thesis-sr">Revised thesis, </span>Chinese PDF</span><span class="zh"><span class="thesis-sr">修订版论文，</span>中文 PDF</span></a>
-            <a href="thesis/thesis-revised-en.pdf" hreflang="en" type="application/pdf"><span class="en"><span class="thesis-sr">Revised thesis, </span>English PDF</span><span class="zh"><span class="thesis-sr">修订版论文，</span>英文 PDF</span></a>
-          </div>
-          <div><span class="en">Errata</span><span class="zh">勘误表</span>
-            <a href="thesis/errata-zh.pdf" hreflang="zh" type="application/pdf"><span class="en"><span class="thesis-sr">Errata, </span>Chinese PDF</span><span class="zh"><span class="thesis-sr">勘误表，</span>中文 PDF</span></a>
-            <a href="thesis/errata-en.pdf" hreflang="en" type="application/pdf"><span class="en"><span class="thesis-sr">Errata, </span>English PDF</span><span class="zh"><span class="thesis-sr">勘误表，</span>英文 PDF</span></a>
-          </div>
-          <div><span class="en">Original thesis</span><span class="zh">原版</span>
-            <a href="thesis/thesis-original-zh.pdf" hreflang="zh" type="application/pdf"><span class="en"><span class="thesis-sr">Original thesis, </span>Chinese PDF</span><span class="zh"><span class="thesis-sr">原版论文，</span>中文 PDF</span></a>
-          </div>
+          <a href="thesis/thesis-revised-zh.pdf" hreflang="zh" type="application/pdf" class="zh">修订版 PDF</a>
+          <a href="thesis/thesis-revised-en.pdf" hreflang="en" type="application/pdf" class="en">Revised thesis PDF</a>
+          <a href="thesis/errata-zh.pdf" hreflang="zh" type="application/pdf" class="zh">勘误表 PDF</a>
+          <a href="thesis/errata-en.pdf" hreflang="en" type="application/pdf" class="en">Errata PDF</a>
+          <a href="thesis/thesis-original-zh.pdf" hreflang="zh" type="application/pdf"><span class="zh">中文原稿 PDF</span><span class="en">Chinese original PDF</span></a>
         </div>
-        <p class="note"><span class="en">Personal details have been removed from all five PDFs. <a href="thesis/">Edition notes</a></span><span class="zh">五份 PDF 均已隐去个人信息。<a href="thesis/">查看版本说明</a></span></p>
       </div>
       <div class="thesis-entry" id="thesis-2022">
         <h3 class="thesis-degree"><time datetime="2022">2022</time><span class="en">Undergraduate thesis · Wuhan&nbsp;University</span><span class="zh">本科毕业论文 · 武汉大学</span></h3>
