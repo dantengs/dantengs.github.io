@@ -167,20 +167,8 @@ html[data-lang="zh"] .pubgroup > h3 { letter-spacing: .2em; }
 .thesis-entry + .thesis-entry { margin-top: 16px; }
 .thesis-degree { margin: 0 0 8px; color: var(--accent); font-size: .89rem; font-weight: 500; }
 .thesis-degree time { font-family: var(--f-mono); margin-right: 9px; }
-.thesis-entry .ptitle { font-size: 1.3rem; }
-.thesis-entry .ptitle a > [aria-hidden] { color: var(--accent); }
-.thesis-entry .authors { margin-top: 8px; }
-.thesis-links { margin-block: 16px 12px; border-top: 1px solid var(--rule); }
-.thesis-links > div {
-  display: grid; grid-template-columns: minmax(7.8rem, 1fr) 7rem 7rem;
-  align-items: baseline; column-gap: 12px; padding-block: 10px;
-  border-bottom: 1px solid var(--rule); font-size: .95rem; font-weight: 500;
-}
-.thesis-links a { font-size: .88rem; font-weight: 400; }
-#thesis-2025 .thesis-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; border: 0; }
-@media (max-width: 500px) {
-  #thesis-2025 .thesis-links { flex-direction: column; align-items: flex-start; }
-}
+.thesis-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.thesis-links a { font-size: .88rem; font-weight: 400; white-space: nowrap; }
 @media (max-width: 1030px) {
   .nav { gap: 12px; }
   .nav a { font-size: .85rem; }
@@ -198,15 +186,14 @@ html[data-lang="zh"] .pubgroup > h3 { letter-spacing: .2em; }
   .topbar .toggles { gap: 5px; }
 }
 @media (max-width: 500px) {
-  .thesis-links > div { grid-template-columns: minmax(0, 1fr) 5.7rem 5.7rem; column-gap: 7px; }
-  .thesis-links > div, .thesis-links a { font-size: .83rem; }
+  .thesis-links { flex-direction: column; align-items: flex-start; }
+  .thesis-links a { font-size: .83rem; }
 }
 
 @media (max-width: 368px) {
   .topbar .brand { white-space: normal; font-size: .95rem; line-height: 1.1; }
   .topbar .topbar-inner { padding-inline: 10px; }
 }
-.thesis-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .contact .thesis-mobile { display: none; }
 @media (max-width: 444px) {
   .contact .thesis-mobile { display: inline-flex; }
@@ -480,27 +467,13 @@ html[data-lang="zh"] .name { letter-spacing: .08em; }
       </div>
       <div class="thesis-entry" id="thesis-2022">
         <h3 class="thesis-degree"><time datetime="2022">2022</time><span class="en">Undergraduate thesis · Wuhan&nbsp;University</span><span class="zh">本科毕业论文 · 武汉大学</span></h3>
-        <div class="ptitle"><a href="theses/2022/"><span class="en">A Lattice QCD Study of the Decay Constants of the <i>ϕ</i> Meson</span><span class="zh"><i>ϕ</i> 介子衰变常数的格点 QCD 研究</span> <span aria-hidden="true">→</span></a></div>
-        <p class="authors"><span class="en">May 2022 · Corrected and translated in December 2026. The errata link 68 entries to the original pages and include numerical checks.</span><span class="zh">2022 年 5 月原稿，2026 年 12 月校订并英译。勘误表含 68 条记录和数值复核，可按页码查对原文。</span></p>
         <div class="thesis-links">
-          <div><span class="en">Corrected thesis</span><span class="zh">校订本</span>
-            <a href="theses/2022/phi-2022-zh.pdf" hreflang="zh" type="application/pdf"><span class="en"><span class="thesis-sr">Corrected undergraduate thesis, </span>Chinese PDF</span><span class="zh"><span class="thesis-sr">本科论文校订本，</span>中文 PDF</span></a>
-            <a href="theses/2022/phi-2022-en.pdf" hreflang="en" type="application/pdf"><span class="en"><span class="thesis-sr">Corrected undergraduate thesis, </span>English PDF</span><span class="zh"><span class="thesis-sr">本科论文校订本，</span>英文 PDF</span></a>
-          </div>
-          <div><span class="en">Errata</span><span class="zh">勘误表</span>
-            <a href="theses/2022/phi-2022-errata-zh.pdf" hreflang="zh" type="application/pdf"><span class="en"><span class="thesis-sr">Undergraduate thesis errata, </span>Chinese PDF</span><span class="zh"><span class="thesis-sr">本科论文勘误表，</span>中文 PDF</span></a>
-            <a href="theses/2022/phi-2022-errata-en.pdf" hreflang="en" type="application/pdf"><span class="en"><span class="thesis-sr">Undergraduate thesis errata, </span>English PDF</span><span class="zh"><span class="thesis-sr">本科论文勘误表，</span>英文 PDF</span></a>
-          </div>
-          <div><span class="en">Chinese original</span><span class="zh">中文原稿</span>
-            <a href="theses/2022/phi-2022-original.pdf" hreflang="zh" type="application/pdf"><span class="en">Facsimile</span><span class="zh">原排版 PDF</span></a>
-            <a href="theses/2022/phi-2022-transcription.pdf" hreflang="zh" type="application/pdf"><span class="en">Transcription</span><span class="zh">转排版 PDF</span></a>
-          </div>
-          <div><span class="en">LaTeX sources</span><span class="zh">LaTeX 源码</span>
-            <a href="theses/2022/phi-2022-latex.zip" type="application/zip" download><span class="en">Download ZIP</span><span class="zh">下载 ZIP</span></a>
-            <a href="theses/2022/"><span class="en">Edition notes</span><span class="zh">版本说明</span></a>
-          </div>
+          <a class="zh" href="theses/2022/phi-2022-zh.pdf" hreflang="zh" type="application/pdf">校订本 PDF</a>
+          <a class="zh" href="theses/2022/phi-2022-errata-zh.pdf" hreflang="zh" type="application/pdf">勘误表 PDF</a>
+          <a class="en" href="theses/2022/phi-2022-en.pdf" hreflang="en" type="application/pdf">Corrected thesis PDF</a>
+          <a class="en" href="theses/2022/phi-2022-errata-en.pdf" hreflang="en" type="application/pdf">Errata PDF</a>
+          <a href="theses/2022/phi-2022-original.pdf" hreflang="zh" type="application/pdf"><span class="zh">中文原稿 PDF</span><span class="en">Chinese original PDF</span></a>
         </div>
-        <p class="note"><span class="en">Use the facsimile for the original page numbers. The student number and handwritten signature are omitted.</span><span class="zh">查对原页请用原排版 PDF。公开本已隐去学号和手写签名。</span></p>
       </div>
     </section>
 
