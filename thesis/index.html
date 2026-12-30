@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Semileptonic decays of charmed mesons and radiative decays of the η and η′ mesons. Revised master's thesis, original Chinese text and errata. 粲介子半轻衰变与 η/η′ 介子辐射衰变研究。">
+<title>Semileptonic and radiative meson decays · Master’s thesis</title>
+<script>
+(function () {
+  var root = document.documentElement, lang, theme;
+  try { lang = localStorage.getItem('th-lang'); theme = localStorage.getItem('th-theme'); } catch (e) {}
+  if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+  if (location.hash === '#zh' || location.hash === '#en') lang = location.hash.slice(1);
+  if (lang !== 'zh' && lang !== 'en') lang = /^zh/i.test(navigator.language) ? 'zh' : 'en';
+  root.dataset.lang = lang;
+  root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+}());
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f3f5f7; --ink:#17202a; --sub:#526170; --line:#cdd6de; --panel:#fff;
+  --blue:#2c4c9c; --green:#29634f; --hover:#e8eef9;
+  --body:"IBM Plex Sans","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --display:Newsreader,Georgia,"Songti SC","STZhongsong","SimSun",serif;
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme:dark;
+    --paper:#0f141a; --ink:#e4e9ee; --sub:#aab7c4; --line:#323e49; --panel:#161d25;
+    --blue:#9cb6fc; --green:#89cdb3; --hover:#1e2840;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --paper:#0f141a; --ink:#e4e9ee; --sub:#aab7c4; --line:#323e49; --panel:#161d25;
+  --blue:#9cb6fc; --green:#89cdb3; --hover:#1e2840;
+}
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.62 var(--body); color:var(--ink); background:var(--paper); }
+[data-lang=zh] .en, [data-lang=en] .zh { display:none !important; }
+a { color:var(--blue); text-underline-offset:4px; text-decoration-thickness:1px; }
+a:hover { text-decoration:underline; }
+:focus-visible { outline:2px solid var(--blue); outline-offset:4px; }
+header { border-bottom:1px solid var(--line); }
+.frame { max-width:1060px; padding-inline:36px; margin-inline:auto; }
+.bar, .language, .controls, .links, .back { display:flex; align-items:center; }
+.bar { justify-content:space-between; gap:12px; padding-block:15px; }
+.back { gap:10px; font-size:.92rem; text-decoration:none; }
+.controls { gap:12px; }
+button { font:500 .83rem/1 var(--body); cursor:pointer; border:0; color:var(--sub); background:none; }
+.language, .theme {
+  border:1px solid var(--line); background:var(--panel); padding:3px; border-radius:999px;
+}
+.language button { padding:8px 13px; border-radius:999px; }
+.language [aria-pressed="true"] { color:var(--paper); background:var(--ink); }
+.theme { display:grid; place-items:center; width:36px; height:36px; }
+.theme svg { width:18px; height:18px; }
+.theme:hover, .language button[aria-pressed="false"]:hover { color:var(--blue); background:var(--hover); }
+h1,h2,h3,p,figure { margin:0; }
+h1,h2 { font:500 1.65rem/1.25 var(--display); text-wrap:balance; }
+h1 { font-size:clamp(2rem,3.5vw,2.85rem); line-height:1.16; letter-spacing:-.018em; }
+[data-lang=zh] h1 { font-weight:600; letter-spacing:.01em; line-height:1.36; }
+[data-lang=zh] h2 { font-weight:600; }
+.hero { display:grid; grid-template-columns:1.56fr 1fr; gap:42px; align-items:center; padding-block:54px 44px; }
+.hero > div { container-type:inline-size; }
+[data-lang=zh] .hero h1 { font-size:min(2.85rem, 8cqi); }
+.eyebrow { display:flex; gap:12px; align-items:center; color:var(--blue); font-weight:600; font-size:.84rem; margin-bottom:20px; }
+.eyebrow::before { content:""; width:28px; height:2px; background:currentColor; }
+.lead { max-width:62ch; margin-top:22px; color:var(--sub); font-size:1rem; line-height:1.75; text-wrap:pretty; }
+.math { font:italic 1.06em/1 var(--display); white-space:nowrap; }
+sup,sub { line-height:0; }
+figure { min-width:0; }
+figure svg { display:block; width:100%; height:auto; overflow:visible; }
+.grid path { stroke:var(--line); stroke-width:1; }
+.grid text { fill:var(--sub); font:13px var(--body); }
+.plus { color:var(--blue); }
+.zero { color:var(--green); }
+.band { fill:currentColor; fill-opacity:.17; }
+.curve { stroke:currentColor; stroke-width:2; }
+.curve.plus { stroke-dasharray:7 4; }
+.ff { fill:currentColor; font:italic 21px var(--display); }
+figcaption { color:var(--sub); font-size:.8rem; text-align:center; line-height:1.5; text-wrap:balance; }
+.heading { display:flex; align-items:center; gap:18px; margin-bottom:16px; }
+.heading::after { content:""; height:1px; background:var(--line); flex:1; }
+.files { display:grid; border-block:1px solid var(--line); }
+.entry { display:grid; grid-template-columns:minmax(0,1fr) 365px; gap:32px; padding:22px 0; align-items:center; }
+.entry + .entry { border-top:1px solid var(--line); }
+.entry h3 { font-size:1.06rem; font-weight:600; }
+.entry p { margin-top:4px; color:var(--sub); font-size:.92rem; text-wrap:pretty; }
+.links { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.file {
+  display:grid; grid-template-columns:minmax(0,1fr) 16px; gap:2px 6px;
+  border:1px solid var(--line); border-radius:6px; padding:11px 15px;
+  background:var(--panel); text-decoration:none;
+}
+.file:hover { text-decoration:none; border-color:var(--blue); background:var(--hover); }
+.file strong { font-size:.94rem; font-weight:600; }
+.file small { color:var(--sub); font-size:.77rem; font-variant-numeric:tabular-nums; }
+.file svg { grid-row:1 / 3; grid-column:2; place-self:center; }
+.revision { padding-block:42px 20px; }
+.revision p { color:var(--sub); max-width:83ch; line-height:1.8; }
+.revision p + p { margin-top:12px; }
+.revision b { font-weight:600; color:var(--ink); }
+footer { margin-top:22px; border-top:1px solid var(--line); padding-block:17px 44px; color:var(--sub); font-size:.85rem; }
+@media(max-width:830px) {
+  .frame { padding-inline:24px; }
+  .hero { gap:16px; grid-template-columns:1.45fr 1fr; padding-block:36px; }
+  h1 { font-size:2rem; }
+  .entry { gap:24px; grid-template-columns:1fr 315px; }
+  .file { padding:10px 12px; }
+}
+@media(max-width:680px) {
+  .hero { display:flex; flex-direction:column; gap:16px; align-items:stretch; padding-block:30px; }
+  .eyebrow { margin-bottom:12px; }
+  .lead { font-size:.96rem; margin-top:14px; }
+  figure { width:min(100%,320px); margin:auto; }
+  .entry { grid-template-columns:1fr; gap:14px; padding-block:18px; }
+  .links { gap:9px; }
+  .file { padding:11px; }
+  .links a:only-child { grid-column:1/-1; }
+  .revision { padding-top:31px; }
+  .frame { padding-inline:19px; }
+  .controls { gap:8px; }
+}
+@media(max-width:370px) {
+  .links { grid-template-columns:1fr; }
+  .back { gap:5px; }
+  h1 { font-size:1.78rem; }
+  .frame { padding-inline:15px; }
+}
+@media print { header { display:none; } .entry { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="frame bar">
+    <a class="back" href="../#thesis"><span aria-hidden="true">←</span><span class="en">Home</span><span class="zh">返回主页</span></a>
+    <div class="controls">
+      <button type="button" class="theme" aria-label="Switch theme / 切换主题" title="Switch theme / 切换主题">
+        <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M9 2a7 7 0 0 1 0 14Z" fill="currentColor"/></svg>
+      </button>
+      <div class="language" role="group" aria-label="Language / 语言">
+        <button data-pick="en" type="button" lang="en">EN</button><button data-pick="zh" type="button" lang="zh-CN">中文</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="frame">
+  <div class="hero">
+    <div>
+      <p class="eyebrow"><span class="en">Master’s thesis &nbsp;·&nbsp; April 2025</span><span class="zh">硕士学位论文 &nbsp;·&nbsp; 2025 年 4 月</span></p>
+      <h1><span class="en">Semileptonic Decays of Charmed Mesons and Radiative Decays of the <i>η</i> and <i>η′</i> Mesons</span><span class="zh">粲介子半轻衰变<br>与 <i>η</i>/<i>η′</i> 介子辐射衰变研究</span></h1>
+      <p class="lead">
+        <span class="en">The first part uses lattice quantum chromodynamics to determine the <span class="math">D → K</span> form factors. The second studies rare radiative decays of the <i>η</i> and <i>η′</i> mesons using vector meson dominance and chiral perturbation theory.</span>
+        <span class="zh">第一部分采用格点量子色动力学计算 <span class="math">D → K</span> 半轻衰变的形状因子。第二部分采用矢量介子主导模型和手征微扰论，研究 <i>η</i> 和 <i>η′</i> 介子的稀有辐射衰变。</span>
+      </p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 385 245" fill="none" aria-hidden="true" focusable="false">
+   <g class="grid">
+    <path d="M38 184.4H325"/><text x="27" y="188.4" text-anchor="end">0.8</text>
+    <path d="M38 149.2H325"/><text x="27" y="153.2" text-anchor="end">1.0</text>
+    <path d="M38 114.0H325"/><text x="27" y="118.0" text-anchor="end">1.2</text>
+    <path d="M38 78.8H325"/><text x="27" y="82.8" text-anchor="end">1.4</text>
+    <path d="M38 43.6H325"/><text x="27" y="47.6" text-anchor="end">1.6</text>
+    <path d="M38 201v5"/><text x="38" y="222" text-anchor="middle">0.0</text>
+    <path d="M113 201v5"/><text x="113" y="222" text-anchor="middle">0.5</text>
+    <path d="M188 201v5"/><text x="188" y="222" text-anchor="middle">1.0</text>
+    <path d="M263 201v5"/><text x="263" y="222" text-anchor="middle">1.5</text>
+    <path d="M38 22V202H325"/>
+    <text x="325" y="222" text-anchor="middle">q² [GeV²]</text>
+   </g>
+    <path class="band zero" d="M38.00,198.24 38.00,184.52 43.76,183.77 49.51,183.00 55.27,182.22 61.02,181.44 66.78,180.64 72.54,179.83 78.29,179.02 84.05,178.19 89.80,177.35 95.56,176.49 101.32,175.63 107.07,174.75 112.83,173.86 118.58,172.96 124.34,172.04 130.09,171.11 135.85,170.17 141.61,169.21 147.36,168.24 153.12,167.25 158.87,166.24 164.63,165.22 170.39,164.17 176.14,163.12 181.90,162.04 187.65,160.94 193.41,159.82 199.17,158.68 204.92,157.52 210.68,156.34 216.43,155.13 222.19,153.89 227.95,152.63 233.70,151.34 239.46,150.02 245.21,148.68 250.97,147.30 256.73,145.88 262.48,144.43 268.24,142.95 273.99,141.42 279.75,139.86 285.50,138.25 291.26,136.61 297.02,134.91 302.77,133.17 308.53,131.39 314.28,129.55 320.04,127.66 320.04,138.43 314.28,140.04 308.53,141.63 302.77,143.20 297.02,144.76 291.26,146.30 285.50,147.83 279.75,149.34 273.99,150.83 268.24,152.31 262.48,153.77 256.73,155.22 250.97,156.65 245.21,158.06 239.46,159.46 233.70,160.84 227.95,162.20 222.19,163.55 216.43,164.88 210.68,166.20 204.92,167.49 199.17,168.77 193.41,170.03 187.65,171.28 181.90,172.51 176.14,173.72 170.39,174.91 164.63,176.09 158.87,177.25 153.12,178.40 147.36,179.53 141.61,180.64 135.85,181.74 130.09,182.82 124.34,183.89 118.58,184.94 112.83,185.98 107.07,187.00 101.32,188.01 95.56,189.01 89.80,189.99 84.05,190.96 78.29,191.91 72.54,192.85 66.78,193.78 61.02,194.70 55.27,195.60 49.51,196.49 43.76,197.37 38.00,198.24"/>
+    <path class="band plus" d="M38.00,198.24 38.00,184.52 43.76,182.99 49.51,181.43 55.27,179.84 61.02,178.21 66.78,176.55 72.54,174.85 78.29,173.11 84.05,171.34 89.80,169.52 95.56,167.67 101.32,165.77 107.07,163.82 112.83,161.83 118.58,159.80 124.34,157.71 130.09,155.57 135.85,153.38 141.61,151.14 147.36,148.84 153.12,146.48 158.87,144.05 164.63,141.57 170.39,139.02 176.14,136.40 181.90,133.71 187.65,130.95 193.41,128.11 199.17,125.19 204.92,122.19 210.68,119.11 216.43,115.94 222.19,112.68 227.95,109.33 233.70,105.88 239.46,102.33 245.21,98.67 250.97,94.90 256.73,91.03 262.48,87.03 268.24,82.91 273.99,78.67 279.75,74.29 285.50,69.78 291.26,65.12 297.02,60.32 302.77,55.36 308.53,50.24 314.28,44.94 320.04,39.48 320.04,67.36 314.28,71.86 308.53,76.22 302.77,80.46 297.02,84.58 291.26,88.59 285.50,92.49 279.75,96.28 273.99,99.98 268.24,103.58 262.48,107.08 256.73,110.50 250.97,113.84 245.21,117.09 239.46,120.27 233.70,123.37 227.95,126.40 222.19,129.36 216.43,132.26 210.68,135.09 204.92,137.86 199.17,140.57 193.41,143.22 187.65,145.82 181.90,148.36 176.14,150.85 170.39,153.29 164.63,155.69 158.87,158.03 153.12,160.33 147.36,162.58 141.61,164.80 135.85,166.96 130.09,169.09 124.34,171.18 118.58,173.22 112.83,175.23 107.07,177.20 101.32,179.14 95.56,181.04 89.80,182.90 84.05,184.73 78.29,186.53 72.54,188.30 66.78,190.03 61.02,191.73 55.27,193.40 49.51,195.04 43.76,196.66 38.00,198.24"/>
+    <path class="curve zero" d="M38.00,191.38 43.76,190.57 49.51,189.75 55.27,188.91 61.02,188.07 66.78,187.21 72.54,186.34 78.29,185.46 84.05,184.57 89.80,183.67 95.56,182.75 101.32,181.82 107.07,180.88 112.83,179.92 118.58,178.95 124.34,177.97 130.09,176.97 135.85,175.95 141.61,174.93 147.36,173.88 153.12,172.82 158.87,171.75 164.63,170.65 170.39,169.54 176.14,168.42 181.90,167.27 187.65,166.11 193.41,164.93 199.17,163.73 204.92,162.51 210.68,161.27 216.43,160.00 222.19,158.72 227.95,157.42 233.70,156.09 239.46,154.74 245.21,153.37 250.97,151.97 256.73,150.55 262.48,149.10 268.24,147.63 273.99,146.13 279.75,144.60 285.50,143.04 291.26,141.45 297.02,139.84 302.77,138.19 308.53,136.51 314.28,134.79 320.04,133.05"/>
+    <path class="curve plus" d="M38.00,191.38 43.76,189.82 49.51,188.24 55.27,186.62 61.02,184.97 66.78,183.29 72.54,181.57 78.29,179.82 84.05,178.04 89.80,176.21 95.56,174.35 101.32,172.45 107.07,170.51 112.83,168.53 118.58,166.51 124.34,164.44 130.09,162.33 135.85,160.17 141.61,157.97 147.36,155.71 153.12,153.40 158.87,151.04 164.63,148.63 170.39,146.16 176.14,143.63 181.90,141.04 187.65,138.38 193.41,135.66 199.17,132.88 204.92,130.03 210.68,127.10 216.43,124.10 222.19,121.02 227.95,117.87 233.70,114.62 239.46,111.30 245.21,107.88 250.97,104.37 256.73,100.76 262.48,97.06 268.24,93.24 273.99,89.32 279.75,85.29 285.50,81.13 291.26,76.86 297.02,72.45 302.77,67.91 308.53,63.23 314.28,58.40 320.04,53.42"/>
+   <text class="ff plus" x="329" y="59">f<tspan dy="4" font-size="14" font-style="normal">+</tspan></text>
+   <text class="ff zero" x="329" y="139">f<tspan dy="4" font-size="14" font-style="normal">0</tspan></text>
+  </svg>
+      <figcaption>
+        <span class="en"><span class="math">D → K</span> form factors at physical valence-quark masses. The bands show statistical uncertainties (Fig. 2.9).</span>
+        <span class="zh">物理价夸克质量处的 <span class="math">D → K</span> 形状因子拟合曲线与统计误差带，取自图 2.9。</span>
+      </figcaption>
+    </figure>
+  </div>
+  <section aria-labelledby="editions">
+    <h2 class="heading" id="editions"><span class="en">Thesis and errata</span><span class="zh">论文与勘误</span></h2>
+    <div class="files">
+      <div class="entry">
+        <div><h3><span class="en">Revised edition · December 2026</span><span class="zh">修订版 · 2026 年 12 月</span></h3>
+        <p><span class="en">The English edition translates the revised Chinese text, including the figure labels. Each edition includes the errata on pages E1–E12.</span><span class="zh">英文版据中文修订稿翻译，图例与图注均已译为英文。两版卷末均附相应语种的勘误表，页码为 E1–E12。</span></p></div>
+        <div class="links">
+          <a class="file" type="application/pdf" href="thesis-revised-zh.pdf" hreflang="zh" data-en="Revised thesis, Chinese PDF, 91 pages" data-zh="修订版论文，中文 PDF，91 页">
+            <strong><span class="en">Chinese PDF</span><span class="zh">中文 PDF</span></strong>
+            <small>91 <span class="en">pages</span><span class="zh">页</span> · 1.65 MB</small>
+            <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg>
+          </a>
+          <a class="file" type="application/pdf" href="thesis-revised-en.pdf" hreflang="en" data-en="Revised thesis, English PDF, 82 pages" data-zh="修订版论文，英文 PDF，82 页">
+            <strong><span class="en">English PDF</span><span class="zh">英文 PDF</span></strong>
+            <small>82 <span class="en">pages</span><span class="zh">页</span> · 1.24 MB</small>
+            <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="entry">
+        <div><h3><span class="en">Errata · 145 entries</span><span class="zh">勘误表 · 145 条</span></h3>
+        <p><span class="en">The two lists use the same entry numbers. All page, equation, figure and table numbers refer to the original Chinese thesis.</span><span class="zh">中英文条目编号相同。文中所列页码、公式号、图号和表号均以中文原版为准。</span></p></div>
+        <div class="links">
+          <a class="file" type="application/pdf" href="errata-zh.pdf" hreflang="zh" data-en="Errata, Chinese PDF, 12 pages" data-zh="勘误表，中文 PDF，12 页">
+            <strong><span class="en">Chinese PDF</span><span class="zh">中文 PDF</span></strong>
+            <small>12 <span class="en">pages</span><span class="zh">页</span> · 334 kB</small>
+            <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg>
+          </a>
+          <a class="file" type="application/pdf" href="errata-en.pdf" hreflang="en" data-en="Errata, English PDF, 12 pages" data-zh="勘误表，英文 PDF，12 页">
+            <strong><span class="en">English PDF</span><span class="zh">英文 PDF</span></strong>
+            <small>12 <span class="en">pages</span><span class="zh">页</span> · 181 kB</small>
+            <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="entry">
+        <div><h3><span class="en">Original Chinese edition · April 2025</span><span class="zh">中文原版 · 2025 年 4 月</span></h3>
+        <p><span class="en">This public copy preserves the original abstracts, chapters, references, appendices and printed page numbers for comparison.</span><span class="zh">公开本保留原稿的摘要、正文、参考文献、附录及原页码，供对照查阅。</span></p></div>
+        <div class="links"><a class="file" type="application/pdf" href="thesis-original-zh.pdf" hreflang="zh" data-en="Original thesis, Chinese PDF, 81 pages" data-zh="原版论文，中文 PDF，81 页">
+            <strong><span class="en">Chinese PDF</span><span class="zh">中文 PDF</span></strong>
+            <small>81 <span class="en">pages</span><span class="zh">页</span> · 1.52 MB</small>
+            <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" fill="none" aria-hidden="true"><path d="M3.5 12.5l9-9m-8 0h8v8"/></svg>
+          </a></div>
+      </div>
+    </div>
+  </section>
+  <section class="revision" aria-labelledby="notes">
+    <h2 class="heading" id="notes"><span class="en">Notes on the revision</span><span class="zh">修订说明</span></h2>
+    <p class="en"><b>Lattice form factors.</b> At <span class="math">q² = 0</span>, <span class="math">f<sub>+</sub>(0) = f<sub>0</sub>(0) = 0.760(39)</span>. The calculation uses one lattice spacing. The quoted uncertainty is statistical. At zero recoil only the scalar form factor can be determined directly.</p>
+    <p class="zh"><b>格点形状因子。</b>在 <span class="math">q² = 0</span> 处，<span class="math">f<sub>+</sub>(0) = f<sub>0</sub>(0) = 0.760(39)</span>。计算只采用了一个格距，所列误差为统计误差。在零反冲点，只有标量形状因子可以直接确定。</p>
+    <p class="en"><b>Radiative decays.</b> The chiral loop calculation now uses the external <i>η′</i> mass in the <span class="math">η′ → π⁰γγ</span> channel and retains the virtual-photon momentum dependence in the four-body modes. The first three pages of the errata compare the original and recalculated values and explain which uncertainties were assessed.</p>
+    <p class="zh"><b>辐射衰变。</b>手征圈图计算中，<span class="math">η′ → π⁰γγ</span> 道改用外态 <i>η′</i> 的质量，四体衰变保留了圈函数对虚光子动量平方的依赖。勘误表前三页列出了原值、复算结果及误差处理方式。</p>
+  </section>
+</main>
+<div class="frame"><footer>
+  <span class="en">All five PDFs omit personal details. The public editions exclude declarations, authorisations, acknowledgements and the author’s publication list.</span>
+  <span class="zh">五份 PDF 均已隐去个人信息。论文公开本略去声明、授权页、致谢及个人成果目录。</span>
+</footer></div>
+<script>
+(function () {
+  var root = document.documentElement;
+  var picks = document.querySelectorAll('[data-pick]');
+  function display(lang) {
+    root.dataset.lang = lang;
+    root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = lang === 'zh' ? '粲介子半轻衰变与 η/η′ 介子辐射衰变研究 · 硕士毕业论文' : 'Semileptonic and radiative meson decays · Master’s thesis';
+    picks.forEach(function (b) { b.setAttribute('aria-pressed', String(lang === b.dataset.pick)); });
+    document.querySelectorAll('a[data-zh]').forEach(function (a) { a.setAttribute('aria-label', a.dataset[lang]); });
+  }
+  display(root.dataset.lang);
+  picks.forEach(function (b) {
+    b.addEventListener('click', function () {
+      display(b.dataset.pick);
+      try { localStorage.setItem('th-lang', root.dataset.lang); } catch (e) {}
+      if (location.hash === '#zh' || location.hash === '#en') history.replaceState(null, '', '#' + root.dataset.lang);
+    });
+  });
+  window.addEventListener('hashchange', function () { if (/^#(zh|en)$/.test(location.hash)) display(location.hash.slice(1)); });
+  document.querySelector('.theme').addEventListener('click', function () {
+    var dark = root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('th-theme', root.dataset.theme); } catch (e) {}
+  });
+}());
+</script>
+</body>
+</html>
