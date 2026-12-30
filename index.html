@@ -163,7 +163,10 @@ html[data-lang="zh"] .pubgroup > h3 { letter-spacing: .2em; }
 .venue a { font-family: var(--f-mono); font-size: .8rem; }
 .note { font-size: .85rem; color: var(--muted); }
 
-.thesis-entry { min-width: 0; }
+.thesis-entry { min-width: 0; scroll-margin-top: 80px; }
+.thesis-entry + .thesis-entry { margin-top: 16px; }
+.thesis-degree { margin: 0 0 8px; color: var(--accent); font-size: .89rem; font-weight: 500; }
+.thesis-degree time { font-family: var(--f-mono); margin-right: 9px; }
 .thesis-entry .ptitle { font-size: 1.3rem; }
 .thesis-entry .ptitle a > [aria-hidden] { color: var(--accent); }
 .thesis-entry .authors { margin-top: 8px; }
@@ -174,7 +177,7 @@ html[data-lang="zh"] .pubgroup > h3 { letter-spacing: .2em; }
   border-bottom: 1px solid var(--rule); font-size: .95rem; font-weight: 500;
 }
 .thesis-links a { font-size: .88rem; font-weight: 400; }
-@media (max-width: 970px) {
+@media (max-width: 1030px) {
   .nav { gap: 12px; }
   .nav a { font-size: .85rem; }
   .topbar-inner { gap: 10px; }
@@ -198,7 +201,12 @@ html[data-lang="zh"] .pubgroup > h3 { letter-spacing: .2em; }
 @media (max-width: 368px) {
   .topbar .brand { white-space: normal; font-size: .95rem; line-height: 1.1; }
   .topbar .topbar-inner { padding-inline: 10px; }
-}.thesis-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+.thesis-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.contact .thesis-mobile { display: none; }
+@media (max-width: 444px) {
+  .contact .thesis-mobile { display: inline-flex; }
+}
 @media (min-width: 445px) and (max-width: 860px) {
   .nav a[href="#thesis"] { display: inline-block; }
 }
@@ -263,7 +271,7 @@ html[data-lang="zh"] .name { letter-spacing: .08em; }
       <a href="#conformal-lab"><span class="en">Explore</span><span class="zh">探索</span></a>
       <a href="#education"><span class="en">Education</span><span class="zh">教育经历</span></a>
       <a href="#publications"><span class="en">Publications</span><span class="zh">论文发表</span></a>
-      <a href="#thesis"><span class="en">Thesis</span><span class="zh">毕业论文</span></a>
+      <a href="#thesis"><span class="en">Theses</span><span class="zh">毕业论文</span></a>
       <a href="#talks"><span class="en">Talks</span><span class="zh">学术报告</span></a>
       <a href="#guestbook"><span class="en">Guestbook</span><span class="zh">留言</span></a>
       <div class="toggles">
@@ -301,6 +309,7 @@ html[data-lang="zh"] .name { letter-spacing: .08em; }
       <div class="label"><span class="en">Email</span><span class="zh">邮箱</span></div>
       <div class="mail"><span>thshen@seu.edu.cn</span><button class="copy" type="button" id="copy-seu" data-mail="thshen@seu.edu.cn"><span class="en">Copy</span><span class="zh">复制</span></button></div>
       <a class="guestbook-link" href="https://inspirehep.net/authors/3214886" target="_blank" rel="noopener" title="INSPIRE-HEP author profile / 作者主页">INSPIRE-HEP <span aria-hidden="true">↗</span></a>
+      <a class="guestbook-link thesis-mobile" href="#thesis"><span class="en">Theses</span><span class="zh">毕业论文</span></a>
       <a class="guestbook-link" href="#guestbook"><span aria-hidden="true">👍</span><span class="en">Like / Leave a message</span><span class="zh">点赞 / 留言</span></a>
     </div>
   </aside>
@@ -454,8 +463,9 @@ html[data-lang="zh"] .name { letter-spacing: .08em; }
     </section>
 
     <section id="thesis" aria-labelledby="thesis-heading">
-      <h2 id="thesis-heading"><span class="en">Master’s thesis</span><span class="zh">毕业论文</span></h2>
-      <div class="thesis-entry">
+      <h2 id="thesis-heading"><span class="en">Theses</span><span class="zh">毕业论文</span></h2>
+      <div class="thesis-entry" id="thesis-2025">
+        <h3 class="thesis-degree"><time datetime="2025">2025</time><span class="en">Master's thesis · Wuhan&nbsp;University</span><span class="zh">硕士毕业论文 · 武汉大学</span></h3>
         <div class="ptitle"><a href="thesis/"><span class="en">Semileptonic Decays of Charmed Mesons and Radiative Decays of the η and η′ Mesons</span><span class="zh">粲介子半轻衰变与 η/η′ 介子辐射衰变研究</span> <span aria-hidden="true">→</span></a></div>
         <p class="authors"><span class="en">April 2025 · Revised December 2026. Both revised editions include the errata.</span><span class="zh">2025 年 4 月原稿，2026 年 12 月修订。中英文修订版均在卷末附勘误表。</span></p>
         <div class="thesis-links">
@@ -472,6 +482,30 @@ html[data-lang="zh"] .name { letter-spacing: .08em; }
           </div>
         </div>
         <p class="note"><span class="en">Personal details have been removed from all five PDFs. <a href="thesis/">Edition notes</a></span><span class="zh">五份 PDF 均已隐去个人信息。<a href="thesis/">查看版本说明</a></span></p>
+      </div>
+      <div class="thesis-entry" id="thesis-2022">
+        <h3 class="thesis-degree"><time datetime="2022">2022</time><span class="en">Undergraduate thesis · Wuhan&nbsp;University</span><span class="zh">本科毕业论文 · 武汉大学</span></h3>
+        <div class="ptitle"><a href="theses/2022/"><span class="en">A Lattice QCD Study of the Decay Constants of the <i>ϕ</i> Meson</span><span class="zh"><i>ϕ</i> 介子衰变常数的格点 QCD 研究</span> <span aria-hidden="true">→</span></a></div>
+        <p class="authors"><span class="en">May 2022 · Corrected and translated in December 2026. The errata link 68 entries to the original pages and include numerical checks.</span><span class="zh">2022 年 5 月原稿，2026 年 12 月校订并英译。勘误表含 68 条记录和数值复核，可按页码查对原文。</span></p>
+        <div class="thesis-links">
+          <div><span class="en">Corrected thesis</span><span class="zh">校订本</span>
+            <a href="theses/2022/phi-2022-zh.pdf" hreflang="zh" type="application/pdf"><span class="en"><span class="thesis-sr">Corrected undergraduate thesis, </span>Chinese PDF</span><span class="zh"><span class="thesis-sr">本科论文校订本，</span>中文 PDF</span></a>
+            <a href="theses/2022/phi-2022-en.pdf" hreflang="en" type="application/pdf"><span class="en"><span class="thesis-sr">Corrected undergraduate thesis, </span>English PDF</span><span class="zh"><span class="thesis-sr">本科论文校订本，</span>英文 PDF</span></a>
+          </div>
+          <div><span class="en">Errata</span><span class="zh">勘误表</span>
+            <a href="theses/2022/phi-2022-errata-zh.pdf" hreflang="zh" type="application/pdf"><span class="en"><span class="thesis-sr">Undergraduate thesis errata, </span>Chinese PDF</span><span class="zh"><span class="thesis-sr">本科论文勘误表，</span>中文 PDF</span></a>
+            <a href="theses/2022/phi-2022-errata-en.pdf" hreflang="en" type="application/pdf"><span class="en"><span class="thesis-sr">Undergraduate thesis errata, </span>English PDF</span><span class="zh"><span class="thesis-sr">本科论文勘误表，</span>英文 PDF</span></a>
+          </div>
+          <div><span class="en">Chinese original</span><span class="zh">中文原稿</span>
+            <a href="theses/2022/phi-2022-original.pdf" hreflang="zh" type="application/pdf"><span class="en">Facsimile</span><span class="zh">原排版 PDF</span></a>
+            <a href="theses/2022/phi-2022-transcription.pdf" hreflang="zh" type="application/pdf"><span class="en">Transcription</span><span class="zh">转排版 PDF</span></a>
+          </div>
+          <div><span class="en">LaTeX sources</span><span class="zh">LaTeX 源码</span>
+            <a href="theses/2022/phi-2022-latex.zip" type="application/zip" download><span class="en">Download ZIP</span><span class="zh">下载 ZIP</span></a>
+            <a href="theses/2022/"><span class="en">Edition notes</span><span class="zh">版本说明</span></a>
+          </div>
+        </div>
+        <p class="note"><span class="en">Use the facsimile for the original page numbers. The student number and handwritten signature are omitted.</span><span class="zh">查对原页请用原排版 PDF。公开本已隐去学号和手写签名。</span></p>
       </div>
     </section>
 
@@ -544,7 +578,7 @@ html[data-lang="zh"] .name { letter-spacing: .08em; }
 
 <footer class="foot">
   <div class="foot-inner">
-    <span class="en">Last updated November 2026.</span><span class="zh">最后更新：2026 年 11 月。</span>
+    <span class="en">Last updated December 2026.</span><span class="zh">最后更新于 2026 年 12 月。</span>
   </div>
 </footer>
 

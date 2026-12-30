@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Tinghong Shen, Wuhan University, 2022. The ϕ meson in lattice QCD. Corrected thesis, bilingual errata, original pages and LaTeX sources. 沈庭弘 · ϕ 介子衰变常数的格点 QCD 研究。">
+<title>Decay Constants of the ϕ Meson · Tinghong Shen</title>
+<link rel="canonical" href="https://dantengs.github.io/theses/2022/">
+<script>
+(function () {
+  var r = document.documentElement, lang, theme;
+  try { lang = localStorage.getItem('th-lang'); theme = localStorage.getItem('th-theme'); } catch(e) {}
+  if (theme === 'dark' || theme === 'light') r.dataset.theme = theme;
+  if (/^#(zh|en)$/.test(location.hash)) lang = location.hash.slice(1);
+  if (lang !== 'zh' && lang !== 'en') lang = /^zh/i.test(navigator.language) ? 'zh' : 'en';
+  r.dataset.lang = lang;
+  r.lang = lang === 'zh' ? 'zh-CN' : 'en';
+}());
+</script>
+<style>
+:root {
+  --paper:#f3f5f7; --ink:#17202a; --sub:#526170; --line:#ccd5e0; --panel:#fff;
+  --accent:#294b98; --fill:#e6ecf8; --data:#006b65; --band:#e1f0ed;
+  --body:"IBM Plex Sans","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:Newsreader,Georgia,"Songti SC","STZhongsong","SimSun",serif;
+  --mono:"IBM Plex Mono",Consolas,"SFMono-Regular",monospace;
+  color-scheme:light;
+}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#0f141a; --ink:#e4e9ee; --sub:#abb9c7; --line:#344554; --panel:#161d25;
+    --accent:#9cb6fc; --fill:#1e2840; --data:#80d5c4; --band:#183834; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper:#0f141a; --ink:#e4e9ee; --sub:#abb9c7; --line:#344554; --panel:#161d25;
+  --accent:#9cb6fc; --fill:#1e2840; --data:#80d5c4; --band:#183834; color-scheme:dark;
+}
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.6 var(--body); color:var(--ink); background:var(--paper); }
+:lang(zh-CN) body { line-height:1.78; }
+[data-lang=en] .zh,[data-lang=zh] .en,[hidden] { display:none!important; }
+h1,h2,p,figure,ul,dl,dd { margin:0; }
+a { color:var(--accent); text-underline-offset:4px; text-decoration-thickness:1px; }
+a:hover { text-decoration-thickness:2px; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:2px; }
+button { font:inherit; color:inherit; border:0; background:none; cursor:pointer; }
+button:hover { color:var(--accent); }
+.wrap { max-width:1072px; margin:auto; padding-inline:36px; }
+header { border-bottom:1px solid var(--line); }
+.bar,.controls,.pills,.chart-switch,.return,.file-link,footer .wrap { display:flex; align-items:center; }
+.bar,footer .wrap { justify-content:space-between; gap:14px; }
+.bar { min-height:68px; }
+.return { gap:9px; color:var(--ink); text-decoration:none; font:500 1.1rem/1.25 var(--serif); }
+.return:hover { color:var(--accent); }
+.return svg { width:18px; height:18px; }
+.controls { gap:10px; }
+.pills { border-radius:30px; background:var(--panel); padding:3px; border:1px solid var(--line); }
+.pills button { min-height:30px; padding:3px 12px; font-size:.84rem; border-radius:24px; }
+.pills button[aria-pressed=true] { background:var(--ink); color:var(--paper); }
+#theme { padding:6px; display:grid; place-items:center; }
+#theme svg { width:19px; height:19px; }
+[data-theme] #auto,html:not([data-theme=light]) #light,html:not([data-theme=dark]) #dark { display:none; }
+main { display:grid; grid-template-columns:minmax(0,1.27fr) minmax(320px,1fr); gap:36px 48px; align-items:center; padding-top:48px; }
+.intro { padding-block:6px; }
+.kicker { color:var(--data); font-weight:600; font-size:.85rem; letter-spacing:.02em; }
+h1 { font:500 clamp(2.1rem,4.1vw,3.05rem)/1.1 var(--serif); letter-spacing:-.025em; text-wrap:balance; margin:17px 0; }
+[data-lang=zh] h1 { line-height:1.26; font-weight:600; letter-spacing:.015em; }
+.byline { font-size:.96rem; color:var(--sub); }
+.lede { font-size:1rem; text-wrap:pretty; max-width:55ch; margin-top:15px; }
+.figure { border:1px solid var(--line); border-radius:7px; background:var(--panel); padding:15px 18px 13px; min-width:0; }
+.chart-switch { gap:18px; font-size:.88rem; padding-inline:2px; }
+.chart-switch button { border-bottom:2px solid transparent; padding:4px 0; color:var(--sub); }
+.chart-switch button[aria-pressed=true] { border-color:var(--data); font-weight:600; color:var(--data); }
+.chart { display:block; width:100%; height:auto; margin-block:7px 5px; }
+.chart text { fill:var(--sub); font:13.5px var(--body); font-variant-numeric:tabular-nums; }
+.chart .math { font:italic 16px Georgia,serif; fill:var(--ink); }
+.chart .axis { stroke:var(--line); stroke-width:1.2; fill:none; }
+.chart .guides { stroke:var(--line); stroke-width:.85; stroke-dasharray:3 4; fill:none; }
+.chart .curve { stroke:var(--accent); stroke-width:1.95; fill:none; stroke-linejoin:round; }
+.chart .error { stroke:var(--data); fill:none; stroke-width:1.1; }
+.chart .dots { fill:var(--data); }
+.chart .band { fill:var(--band); }
+figcaption { border-top:1px solid var(--line); padding:10px 2px 0; line-height:1.55; font-size:.82rem; color:var(--sub); }
+figcaption a { font-weight:600; white-space:nowrap; }
+.nowrap { white-space:nowrap; }
+section { grid-column:1/-1; }
+h2 { font:500 1.7rem/1.35 var(--serif); display:flex; gap:19px; align-items:center; margin:0 0 12px; }
+[data-lang=zh] h2 { font-weight:600; font-size:1.45rem; }
+h2::after { content:""; height:1px; flex:1; background:var(--line); }
+.file { display:grid; grid-template-columns:minmax(0,1fr) 150px 150px; gap:8px 20px; align-items:center; padding-block:16px; border-bottom:1px solid var(--line); }
+.file h3 { font-size:1.04rem; font-weight:600; margin:0; }
+.file p { color:var(--sub); font-size:.9rem; margin-top:3px; }
+.file-link { gap:6px; white-space:nowrap; font-size:.94rem; min-height:38px; width:fit-content; }
+.file-link .meta { font:.76rem var(--mono); color:var(--sub); }
+.primary .file-link { background:var(--accent); color:var(--panel); text-decoration:none; padding:8px 16px; border-radius:5px; font-weight:600; }
+.primary .file-link:hover { text-decoration:underline; }
+.notes { margin-bottom:46px; }
+.notes > p { color:var(--sub); max-width:90ch; font-size:.92rem; margin-bottom:10px; }
+details { padding-block:11px; border-bottom:1px solid var(--line); }
+summary { cursor:pointer; font-weight:500; color:var(--accent); }
+details p { max-width:84ch; padding-left:18px; margin-top:9px; font-size:.94rem; }
+details p a { font-weight:500; }
+footer { border-top:1px solid var(--line); color:var(--sub); font-size:.84rem; }
+footer .wrap { padding-block:18px 28px; flex-wrap:wrap; }
+@media(max-width:880px) {
+  .wrap { padding-inline:24px; }
+  main { gap:30px 27px; padding-top:30px; grid-template-columns:minmax(0,1fr) minmax(310px,1fr); }
+  .file { grid-template-columns:minmax(0,1fr) 138px 138px; gap:10px 18px; }
+  .figure { padding:13px; }
+}
+@media(max-width:730px) {
+  .wrap { max-width:625px; }
+  main { grid-template-columns:100%; padding-top:24px; row-gap:28px; }
+  .intro { grid-row:1; }
+  .files { grid-row:2; }
+  .figure { grid-row:3; margin-inline:auto; width:100%; max-width:500px; }
+  .notes { grid-row:4; margin-bottom:25px; }
+  .file { grid-template-columns:repeat(2,minmax(0,1fr)); padding-block:14px; gap:7px 14px; }
+  .file > div { grid-column:1/-1; }
+  h1 { font-size:clamp(2rem,6.9vw,2.55rem); }
+  h2 { margin-bottom:5px; font-size:1.5rem; }
+  .file-link { min-height:40px; }
+  .primary .file-link { width:100%; justify-content:center; padding-inline:9px; }
+  .file p,.notes > p { font-size:.88rem; }
+  .bar { min-height:59px; }
+}
+@media(max-width:480px) {
+  .wrap { padding-inline:18px; }
+  .return { font-size:1rem; gap:6px; }
+  .controls { gap:5px; }
+  .pills button { padding-inline:10px; }
+  .bar { gap:5px; }
+  .chart-switch { gap:13px; }
+}
+@media(max-width:360px) {
+  .wrap { padding-inline:13px; }
+  .return { font-size:.91rem; }
+  .file-link { font-size:.86rem; }
+  .file-link .meta { font-size:.7rem; }
+  .file { gap:6px 9px; }
+  .chart-switch { font-size:.8rem; }
+}
+@media print {
+  .controls,.chart-switch { display:none; }
+  body { background:white; color:black; }
+  .figure,.file { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar wrap">
+    <a class="return" href="../../#thesis-2022">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 10H3m7-7-7 7 7 7"/></svg>
+      <span class="en">Tinghong Shen</span><span class="zh">沈庭弘</span>
+    </a>
+    <div class="controls">
+      <button id="theme" type="button" aria-label="Theme / 主题">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true">
+          <g id="auto"><circle cx="10" cy="10" r="7.2"/><path fill="currentColor" stroke="none" d="M10 2.8a7.2 7.2 0 0 0 0 14.4Z"/></g>
+          <g id="light"><circle cx="10" cy="10" r="4"/><path d="M10 0v3m0 14v3M0 10h3m14 0h3M3 3l2 2m10 10 2 2M3 17l2-2M15 5l2-2"/></g>
+          <path id="dark" d="M16.9 12.7A7.5 7.5 0 0 1 7.3 3.1a7.5 7.5 0 1 0 9.6 9.6Z"/>
+        </svg>
+      </button>
+      <div class="pills" role="group" aria-label="Language / 语言">
+        <button lang="en" data-set="en" type="button" aria-pressed="true">EN</button>
+        <button lang="zh-CN" data-set="zh" type="button" aria-pressed="false">中文</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <p class="kicker"><span class="en">2022 · Undergraduate thesis in physics</span><span class="zh">2022 · 物理学本科毕业论文</span></p>
+    <h1><span class="en">A Lattice QCD Study of the Decay Constants of the <i>ϕ</i> Meson</span><span class="zh"><i>ϕ</i> 介子衰变常数的<br>格点 QCD 研究</span></h1>
+    <p class="byline"><span class="en">Tinghong Shen · Wuhan University</span><span class="zh">沈庭弘 · 武汉大学物理科学与技术学院</span></p>
+    <p class="lede en">How strongly does the ϕ meson couple to the vector and tensor currents of strange quarks? I extract its mass, both decay constants and their ratio from two-point functions on 628 gauge configurations.</p>
+    <p class="lede zh">ϕ 介子与奇异夸克的矢量流、张量流各有多强的耦合？我在 628 个规范组态上分析两点函数，从中提取 ϕ 介子的质量、两个衰变常数及其比值。</p>
+  </div>
+  <div class="figure">
+    <div class="chart-switch" role="group" aria-label="Figures / 插图">
+      <button type="button" data-plot="corr" aria-pressed="true"><span class="en">Two-point function</span><span class="zh">两点函数</span></button>
+      <button type="button" data-plot="mass" aria-pressed="false"><span class="en">Effective mass</span><span class="zh">有效质量</span></button>
+    </div>
+    <figure id="corr">
+      <svg class="chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414 225" aria-hidden="true" focusable="false">
+      <rect class="band" x="127.45" y="18" width="180.09" height="176"/>
+      <path class="guides" d="M48 18.00H387"/><text x="40" y="22.00" text-anchor="end">10⁻¹</text>
+      <path class="guides" d="M48 62.00H387"/><text x="40" y="66.00" text-anchor="end">10⁻³</text>
+      <path class="guides" d="M48 106.00H387"/><text x="40" y="110.00" text-anchor="end">10⁻⁵</text>
+      <path class="guides" d="M48 150.00H387"/><text x="40" y="154.00" text-anchor="end">10⁻⁷</text>
+      <path class="guides" d="M48 194.00H387"/><text x="40" y="198.00" text-anchor="end">10⁻⁹</text>
+      <path class="axis" d="M48.00 194v4"/><text x="48.00" y="214" text-anchor="middle">0</text>
+      <path class="axis" d="M90.38 194v4"/><text x="90.38" y="214" text-anchor="middle">8</text>
+      <path class="axis" d="M132.75 194v4"/><text x="132.75" y="214" text-anchor="middle">16</text>
+      <path class="axis" d="M175.12 194v4"/><text x="175.12" y="214" text-anchor="middle">24</text>
+      <path class="axis" d="M217.50 194v4"/><text x="217.50" y="214" text-anchor="middle">32</text>
+      <path class="axis" d="M259.88 194v4"/><text x="259.88" y="214" text-anchor="middle">40</text>
+      <path class="axis" d="M302.25 194v4"/><text x="302.25" y="214" text-anchor="middle">48</text>
+      <path class="axis" d="M344.62 194v4"/><text x="344.62" y="214" text-anchor="middle">56</text>
+      <path class="axis" d="M387.00 194v4"/><text x="387.00" y="214" text-anchor="middle">64</text>
+      <path class="axis" d="M48 18V194H387"/><text class="math" x="406" y="214" text-anchor="end">t</text>
+      <text class="math" x="217.50" y="35" text-anchor="middle">C<tspan dy="4" font-size="10">VV</tspan><tspan dy="-4">(t)</tspan></text>
+      <polyline class="curve" points="53.30,59.96 58.59,63.97 63.89,67.97 69.19,71.98 74.48,75.98 79.78,79.99 85.08,84.00 90.38,88.00 95.67,92.01 100.97,96.01 106.27,100.02 111.56,104.03 116.86,108.03 122.16,112.04 127.45,116.04 132.75,120.05 138.05,124.06 143.34,128.06 148.64,132.07 153.94,136.07 159.23,140.08 164.53,144.08 169.83,148.09 175.12,152.09 180.42,156.08 185.72,160.05 191.02,163.97 196.31,167.79 201.61,171.39 206.91,174.50 212.20,176.71 217.50,177.52 222.80,176.71 228.09,174.50 233.39,171.39 238.69,167.79 243.98,163.97 249.28,160.05 254.58,156.08 259.88,152.09 265.17,148.09 270.47,144.08 275.77,140.08 281.06,136.07 286.36,132.07 291.66,128.06 296.95,124.06 302.25,120.05 307.55,116.04 312.84,112.04 318.14,108.03 323.44,104.03 328.73,100.02 334.03,96.01 339.33,92.01 344.62,88.00 349.92,84.00 355.22,79.99 360.52,75.98 365.81,71.98 371.11,67.97 376.41,63.97 381.70,59.96"/>
+      <path class="error" d="M53.30,27.00V27.00M58.59,43.83V43.84M63.89,55.26V55.29M69.19,63.81V63.86M74.48,70.59V70.66M79.78,76.35V76.44M85.08,81.51V81.62M90.38,86.30V86.43M95.67,90.85V91.00M100.97,95.24V95.41M106.27,99.52V99.72M111.56,103.73V103.95M116.86,107.88V108.14M122.16,111.98V112.28M127.45,116.02V116.35M132.75,120.00V120.38M138.05,123.98V124.40M143.34,127.97V128.44M148.64,131.95V132.48M153.94,135.90V136.52M159.23,139.87V140.59M164.53,143.87V144.71M169.83,147.84V148.82M175.12,151.71V152.85M180.42,155.43V156.73M185.72,159.08V160.58M191.02,162.73V164.45M196.31,166.16V168.14M201.61,169.33V171.56M206.91,172.13V174.58M212.20,174.11V176.70M217.50,174.57V177.15M222.80,173.36V175.75M228.09,171.00V173.11M233.39,168.16V170.03M238.69,164.99V166.63M243.98,161.57V162.99M249.28,158.03V159.28M254.58,154.47V155.59M259.88,150.86V151.86M265.17,147.13V148.03M270.47,143.34V144.14M275.77,139.49V140.20M281.06,135.60V136.23M286.36,131.69V132.24M291.66,127.74V128.22M296.95,123.74V124.16M302.25,119.75V120.12M307.55,115.76V116.09M312.84,111.73V112.02M318.14,107.65V107.90M323.44,103.51V103.73M328.73,99.31V99.51M334.03,95.03V95.20M339.33,90.64V90.79M344.62,86.11V86.24M349.92,81.36V81.47M355.22,76.26V76.35M360.52,70.54V70.61M365.81,63.79V63.84M371.11,55.24V55.27M376.41,43.81V43.82M381.70,26.99V27.00"/>
+      <g class="dots"><circle cx="53.30" cy="27.00" r="1.95"/><circle cx="58.59" cy="43.83" r="1.95"/><circle cx="63.89" cy="55.27" r="1.95"/><circle cx="69.19" cy="63.84" r="1.95"/><circle cx="74.48" cy="70.62" r="1.95"/><circle cx="79.78" cy="76.40" r="1.95"/><circle cx="85.08" cy="81.57" r="1.95"/><circle cx="90.38" cy="86.37" r="1.95"/><circle cx="95.67" cy="90.93" r="1.95"/><circle cx="100.97" cy="95.33" r="1.95"/><circle cx="106.27" cy="99.62" r="1.95"/><circle cx="111.56" cy="103.84" r="1.95"/><circle cx="116.86" cy="108.01" r="1.95"/><circle cx="122.16" cy="112.13" r="1.95"/><circle cx="127.45" cy="116.19" r="1.95"/><circle cx="132.75" cy="120.19" r="1.95"/><circle cx="138.05" cy="124.19" r="1.95"/><circle cx="143.34" cy="128.20" r="1.95"/><circle cx="148.64" cy="132.21" r="1.95"/><circle cx="153.94" cy="136.21" r="1.95"/><circle cx="159.23" cy="140.22" r="1.95"/><circle cx="164.53" cy="144.28" r="1.95"/><circle cx="169.83" cy="148.32" r="1.95"/><circle cx="175.12" cy="152.26" r="1.95"/><circle cx="180.42" cy="156.06" r="1.95"/><circle cx="185.72" cy="159.80" r="1.95"/><circle cx="191.02" cy="163.55" r="1.95"/><circle cx="196.31" cy="167.10" r="1.95"/><circle cx="201.61" cy="170.38" r="1.95"/><circle cx="206.91" cy="173.28" r="1.95"/><circle cx="212.20" cy="175.32" r="1.95"/><circle cx="217.50" cy="175.77" r="1.95"/><circle cx="222.80" cy="174.48" r="1.95"/><circle cx="228.09" cy="172.00" r="1.95"/><circle cx="233.39" cy="169.05" r="1.95"/><circle cx="238.69" cy="165.77" r="1.95"/><circle cx="243.98" cy="162.26" r="1.95"/><circle cx="249.28" cy="158.63" r="1.95"/><circle cx="254.58" cy="155.01" r="1.95"/><circle cx="259.88" cy="151.35" r="1.95"/><circle cx="265.17" cy="147.57" r="1.95"/><circle cx="270.47" cy="143.73" r="1.95"/><circle cx="275.77" cy="139.84" r="1.95"/><circle cx="281.06" cy="135.91" r="1.95"/><circle cx="286.36" cy="131.96" r="1.95"/><circle cx="291.66" cy="127.98" r="1.95"/><circle cx="296.95" cy="123.95" r="1.95"/><circle cx="302.25" cy="119.93" r="1.95"/><circle cx="307.55" cy="115.92" r="1.95"/><circle cx="312.84" cy="111.87" r="1.95"/><circle cx="318.14" cy="107.77" r="1.95"/><circle cx="323.44" cy="103.62" r="1.95"/><circle cx="328.73" cy="99.41" r="1.95"/><circle cx="334.03" cy="95.11" r="1.95"/><circle cx="339.33" cy="90.71" r="1.95"/><circle cx="344.62" cy="86.17" r="1.95"/><circle cx="349.92" cy="81.42" r="1.95"/><circle cx="355.22" cy="76.30" r="1.95"/><circle cx="360.52" cy="70.58" r="1.95"/><circle cx="365.81" cy="63.81" r="1.95"/><circle cx="371.11" cy="55.26" r="1.95"/><circle cx="376.41" cy="43.82" r="1.95"/><circle cx="381.70" cy="26.99" r="1.95"/></g>
+      </svg>
+      <figcaption><span class="en"><a href="phi-2022-en.pdf#page=23">Fig. 3.2</a> · The mean correlator (dots) and single-state fit (line) at <i>am</i><sub>s</sub> = 0.037. Shading marks the fit range, <span class="nowrap">15 ≤ <i>t</i> ≤ 49.</span></span><span class="zh"><a href="phi-2022-zh.pdf#page=23">图 3.2</a> · 奇异夸克质量 <i>am</i><sub>s</sub> = 0.037 时的关联函数均值（点）和单态拟合（线）。阴影标出拟合区间 <span class="nowrap">15 ≤ <i>t</i> ≤ 49。</span></span></figcaption>
+    </figure>
+    <figure id="mass" hidden>
+      <svg class="chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414 225" aria-hidden="true" focusable="false">
+      <path class="guides" d="M48 173.05H387"/><text x="40" y="177.05" text-anchor="end">0.2</text>
+      <path class="guides" d="M48 131.14H387"/><text x="40" y="135.14" text-anchor="end">0.3</text>
+      <path class="guides" d="M48 89.24H387"/><text x="40" y="93.24" text-anchor="end">0.4</text>
+      <path class="guides" d="M48 47.33H387"/><text x="40" y="51.33" text-anchor="end">0.5</text>
+      <path class="axis" d="M54.78 194v4"/><text x="54.78" y="214" text-anchor="middle">6</text>
+      <path class="axis" d="M109.02 194v4"/><text x="109.02" y="214" text-anchor="middle">10</text>
+      <path class="axis" d="M163.26 194v4"/><text x="163.26" y="214" text-anchor="middle">14</text>
+      <path class="axis" d="M217.50 194v4"/><text x="217.50" y="214" text-anchor="middle">18</text>
+      <path class="axis" d="M271.74 194v4"/><text x="271.74" y="214" text-anchor="middle">22</text>
+      <path class="axis" d="M325.98 194v4"/><text x="325.98" y="214" text-anchor="middle">26</text>
+      <path class="axis" d="M380.22 194v4"/><text x="380.22" y="214" text-anchor="middle">30</text>
+      <path class="axis" d="M48 18V194H387"/><text class="math" x="406" y="214" text-anchor="end">t</text>
+      <text class="math" x="217.50" y="35" text-anchor="middle">aM<tspan dy="4" font-size="10" font-style="normal">eff</tspan><tspan dy="-4">(t)</tspan></text>
+      <path class="curve" stroke-dasharray="4 4" opacity=".76" d="M48 81.16H387"/>
+      <polyline class="curve" points="54.78,81.16 68.34,81.16 81.90,81.16 95.46,81.16 109.02,81.16 122.58,81.16 136.14,81.16 149.70,81.16 163.26,81.16 176.82,81.16 190.38,81.16 203.94,81.16 217.50,81.16 231.06,81.17 244.62,81.18 258.18,81.21 271.74,81.28 285.30,81.45 298.86,81.83 312.42,82.70 325.98,84.71 339.54,89.27 353.10,99.33 366.66,120.40 380.22,159.92"/>
+      <path class="error" d="M54.78,29.43V30.91M52.68,29.43h4.2M52.68,30.91h4.2M68.34,45.51V47.09M66.24,45.51h4.2M66.24,47.09h4.2M81.90,56.03V57.70M79.80,56.03h4.2M79.80,57.70h4.2M95.46,62.90V64.76M93.36,62.90h4.2M93.36,64.76h4.2M109.02,67.62V69.72M106.92,67.62h4.2M106.92,69.72h4.2M122.58,70.53V72.90M120.48,70.53h4.2M120.48,72.90h4.2M136.14,72.72V75.45M134.04,72.72h4.2M134.04,75.45h4.2M149.70,74.50V77.57M147.60,74.50h4.2M147.60,77.57h4.2M163.26,77.25V80.61M161.16,77.25h4.2M161.16,80.61h4.2M176.82,79.42V83.16M174.72,79.42h4.2M174.72,83.16h4.2M190.38,79.36V83.53M188.28,79.36h4.2M188.28,83.53h4.2M203.94,78.42V83.20M201.84,78.42h4.2M201.84,83.20h4.2M217.50,78.33V83.87M215.40,78.33h4.2M215.40,83.87h4.2M231.06,78.34V84.77M228.96,78.34h4.2M228.96,84.77h4.2M244.62,76.97V84.52M242.52,76.97h4.2M242.52,84.52h4.2M258.18,74.33V83.36M256.08,74.33h4.2M256.08,83.36h4.2M271.74,74.56V85.28M269.64,74.56h4.2M269.64,85.28h4.2M285.30,77.62V89.92M283.20,77.62h4.2M283.20,89.92h4.2M298.86,83.51V97.39M296.76,83.51h4.2M296.76,97.39h4.2M312.42,84.64V100.65M310.32,84.64h4.2M310.32,100.65h4.2M325.98,83.03V101.96M323.88,83.03h4.2M323.88,101.96h4.2M339.54,90.23V112.05M337.44,90.23h4.2M337.44,112.05h4.2M353.10,100.51V125.28M351.00,100.51h4.2M351.00,125.28h4.2M366.66,114.98V144.56M364.56,114.98h4.2M364.56,144.56h4.2M380.22,149.12V185.56M378.12,149.12h4.2M378.12,185.56h4.2"/>
+      <g class="dots"><circle cx="54.78" cy="30.17" r="2.75"/><circle cx="68.34" cy="46.30" r="2.75"/><circle cx="81.90" cy="56.86" r="2.75"/><circle cx="95.46" cy="63.83" r="2.75"/><circle cx="109.02" cy="68.67" r="2.75"/><circle cx="122.58" cy="71.72" r="2.75"/><circle cx="136.14" cy="74.09" r="2.75"/><circle cx="149.70" cy="76.03" r="2.75"/><circle cx="163.26" cy="78.93" r="2.75"/><circle cx="176.82" cy="81.29" r="2.75"/><circle cx="190.38" cy="81.44" r="2.75"/><circle cx="203.94" cy="80.81" r="2.75"/><circle cx="217.50" cy="81.10" r="2.75"/><circle cx="231.06" cy="81.56" r="2.75"/><circle cx="244.62" cy="80.74" r="2.75"/><circle cx="258.18" cy="78.84" r="2.75"/><circle cx="271.74" cy="79.92" r="2.75"/><circle cx="285.30" cy="83.77" r="2.75"/><circle cx="298.86" cy="90.45" r="2.75"/><circle cx="312.42" cy="92.65" r="2.75"/><circle cx="325.98" cy="92.50" r="2.75"/><circle cx="339.54" cy="101.14" r="2.75"/><circle cx="353.10" cy="112.89" r="2.75"/><circle cx="366.66" cy="129.77" r="2.75"/><circle cx="380.22" cy="167.34" r="2.75"/></g>
+      </svg>
+      <figcaption><span class="en"><a href="phi-2022-en.pdf#page=23">Fig. 3.3</a> · Log ratios of adjacent times (dots), fitted mass (dashes) and the finite-time prediction (curve). The decrease near <i>t</i> = 32 reflects backward propagation.</span><span class="zh"><a href="phi-2022-zh.pdf#page=23">图 3.3</a> · 相邻时间片的对数比（点）、拟合质量（虚线）和有限时间长度的预期值（曲线）。接近 <i>t</i> = 32 时，反向传播使对数比下降。</span></figcaption>
+    </figure>
+  </div>
+  <section class="files" aria-labelledby="read">
+    <h2 id="read"><span class="en">Read the thesis</span><span class="zh">论文与勘误</span></h2>
+    <div class="file primary">
+      <div><h3><span class="en">Corrected thesis</span><span class="zh">校订本</span></h3>
+        <p class="en">38 pages each · December 2026. The English edition includes translated figure labels.</p>
+        <p class="zh">2026 年 12 月校订，中英文各 38 页。英文版含英文图例和坐标轴标注。</p>
+      </div>
+      <a class="file-link" href="phi-2022-zh.pdf" hreflang="zh" type="application/pdf"><span class="en">Chinese PDF</span><span class="zh">中文 PDF</span></a>
+      <a class="file-link" href="phi-2022-en.pdf" hreflang="en" type="application/pdf"><span class="en">English PDF</span><span class="zh">英文 PDF</span></a>
+    </div>
+    <div class="file">
+      <div><h3><span class="en">Errata and numerical checks</span><span class="zh">勘误表与数值复核</span></h3>
+        <p class="en">12 pages each · 68 entries with shared IDs and links to the original pages.</p>
+        <p class="zh">中英文各 12 页，共 68 条。两版编号一致，可点击页码回到原文。</p>
+      </div>
+      <a class="file-link" href="phi-2022-errata-zh.pdf" hreflang="zh" type="application/pdf"><span class="en">Chinese errata</span><span class="zh">中文勘误表</span></a>
+      <a class="file-link" href="phi-2022-errata-en.pdf" hreflang="en" type="application/pdf"><span class="en">English errata</span><span class="zh">英文勘误表</span></a>
+    </div>
+    <div class="file">
+      <div><h3><span class="en">Original thesis in Chinese</span><span class="zh">中文原稿</span></h3>
+        <p class="en">16 May 2022 · Use the facsimile for the original pagination. The LaTeX transcription reflows the text and preserves the original errors.</p>
+        <p class="zh">2022 年 5 月 16 日存稿。查对页码请用原排版，LaTeX 转排版保留原有表述和错误。</p>
+      </div>
+      <a class="file-link" href="phi-2022-original.pdf" hreflang="zh" type="application/pdf"><span class="en">Facsimile</span><span class="zh">原排版</span><span class="meta">51 <span class="en">pp.</span><span class="zh">页</span></span></a>
+      <a class="file-link" href="phi-2022-transcription.pdf" hreflang="zh" type="application/pdf"><span class="en">Transcription</span><span class="zh">转排版</span><span class="meta">42 <span class="en">pp.</span><span class="zh">页</span></span></a>
+    </div>
+    <div class="file">
+      <div><h3><span class="en">LaTeX sources</span><span class="zh">LaTeX 源码</span></h3>
+        <p class="en">All six editions, figures, aggregate plot data and a bilingual guide to compiling with XeLaTeX.</p>
+        <p class="zh">含六个编译入口、插图、绘图汇总数据和中英文 XeLaTeX 编译说明。</p>
+      </div>
+      <a class="file-link" href="phi-2022-latex.zip" type="application/zip" download><span class="en">LaTeX ZIP</span><span class="zh">下载 ZIP</span><span class="meta">2.15 MiB</span></a>
+      <a class="file-link" href="SHA256SUMS.txt" type="text/plain"><span class="en">Checksums</span><span class="zh">文件校验值</span></a>
+    </div>
+  </section>
+  <section class="notes" aria-labelledby="notes">
+    <h2 id="notes"><span class="en">Edition notes</span><span class="zh">版本说明</span></h2>
+    <p class="en">The corrected edition keeps the principal numbers reported in 2022. Its editorial notes and numerical checks were added in 2026. Public files omit the student number, handwritten signature and local file paths. The original date is typeset.</p>
+    <p class="zh">校订本保留 2022 年报告的主要数值，校订说明与数值复核补于 2026 年。公开文件已隐去学号、手写签名及本机路径，原签署日期改为印刷文字。</p>
+    <details>
+      <summary><span class="en">How the two mass tunings differ</span><span class="zh">为什么表 4.1 分两行列出结果</span></summary>
+      <p class="en">The decay constants and their independently fitted ratio use the experimental ϕ mass as input. Predicting the ϕ mass requires another input. The second row uses the pion and kaon masses to tune the strange quark, with a short extrapolation beyond the simulated range. <a href="phi-2022-errata-en.pdf#page=8">See G05–G09</a>.</p>
+      <p class="zh">第一行固定 ϕ 介子的实验质量，通过内插得到两个衰变常数及单独拟合的比值。第二行用 π 和 K 的质量调节奇异夸克质量，目标点略超出模拟范围，需外推才能预言 ϕ 介子的质量。<a href="phi-2022-errata-zh.pdf#page=8">见 G05 至 G09</a>。</p>
+    </details>
+    <details>
+      <summary><span class="en">What the numerical checks establish</span><span class="zh">哪些数值可以复核</span></summary>
+      <p class="en">Starting from archived two-point functions, the checks reproduce the working fit windows. They also compare 24 input uncertainties in the tuning script with the printed tables. The reason for the discrepancy and the original tensor-current normalization remain open. The new bootstrap uses fresh draws. <a href="phi-2022-errata-en.pdf#page=10">See checks X–Z</a>.</p>
+      <p class="zh">从存档两点函数出发，可以复核实际的拟合窗口。定标脚本有 24 个输入误差与论文中间表不同，差异的来源和张量流的原始归一化仍待核实。新自助法检查使用重新抽取的样本。<a href="phi-2022-errata-zh.pdf#page=10">见复核 X 至 Z</a>。</p>
+    </details>
+  </section>
+</main>
+<footer><div class="wrap">
+  <a href="../../#thesis"><span class="en">All theses</span><span class="zh">全部毕业论文</span></a>
+  <span class="en">Tinghong Shen · Wuhan University · 2022</span><span class="zh">沈庭弘 · 武汉大学 · 2022</span>
+</div></footer>
+<script>
+(function () {
+  var root = document.documentElement, theme = document.getElementById('theme');
+  var languages = document.querySelectorAll('[data-set]'), plots = document.querySelectorAll('[data-plot]');
+  var modes = ['auto','light','dark'], zh = ['跟随系统','亮色','暗色'];
+  function save(k,v) { try { localStorage.setItem(k,v); } catch(e) {} }
+  function describe() {
+    var i = Math.max(modes.indexOf(root.dataset.theme),0), j = (i+1)%3;
+    var s = root.dataset.lang === 'zh' ? '当前' + zh[i] + '，切换至' + zh[j] :
+      'Theme is ' + modes[i] + '. Switch to ' + modes[j] + '.';
+    theme.title=s; theme.setAttribute('aria-label',s);
+  }
+  function language(l) {
+    root.dataset.lang=l; root.lang=l==='zh'?'zh-CN':'en';
+    document.title = l === 'zh' ? 'ϕ 介子衰变常数的格点 QCD 研究 · 沈庭弘' : 'Decay Constants of the ϕ Meson · Tinghong Shen';
+    languages.forEach(function(b) { b.setAttribute('aria-pressed',String(b.dataset.set===l)); });
+    describe();
+  }
+  languages.forEach(function(b) {
+    b.addEventListener('click',function(){
+      language(b.dataset.set); save('th-lang', b.dataset.set);
+      if (/^#(zh|en)$/.test(location.hash)) history.replaceState(null,'','#'+b.dataset.set);
+    });
+  });
+  window.addEventListener('hashchange',function(){if (/^#(zh|en)$/.test(location.hash)) language(location.hash.slice(1));});
+  theme.addEventListener('click',function(){
+    var next=modes[(Math.max(modes.indexOf(root.dataset.theme),0)+1)%3];
+    if (next==='auto') root.removeAttribute('data-theme'); else root.dataset.theme=next;
+    save('th-theme',next); describe();
+  });
+  plots.forEach(function(b) {
+    b.addEventListener('click',function() {
+      plots.forEach(function(t) {
+        t.setAttribute('aria-pressed',String(t===b));
+        document.getElementById(t.dataset.plot).hidden = t!==b;
+      });
+    });
+  });
+  language(root.dataset.lang);
+}());
+</script>
+</body>
+</html>
